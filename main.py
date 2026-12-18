@@ -1,14 +1,25 @@
-print (" Hello Everyone")
-
 import os
+import sys
+
 from dotenv import load_dotenv
 
 load_dotenv()  # reads the .env file in the project root
 
-database_url = os.getenv("DATABASE_URL")
-api_key = os.getenv("OPENAI_API_KEY")
-debug= os.getenv("DEBUG")
+app_name = os.getenv("APP_NAME")
+api_key = os.getenv("API_KEY")
 
-print("Connecting to:", database_url)
-print("openAI API Key:", api_key is not None)
-print("Debug Mode:", debug)
+missing = []
+if not app_name:
+    missing.append("APP_NAME")
+if not api_key:
+    missing.append("API_KEY")
+
+if missing:
+    sys.exit(
+        "Error: missing or empty environment variable(s): "
+        + ", ".join(missing)
+        + ". Copy .env.example to .env and fill in the values."
+    )
+
+print(f"Application: {app_name}")
+print(f"API_KEY loaded: {bool(api_key)}")
