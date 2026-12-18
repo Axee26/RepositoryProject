@@ -1,4 +1,4 @@
-# Your First Clean Repository
+# Repository Project
 
 ## Project Overview
 
@@ -9,7 +9,7 @@ The goal is to create a project that anyone can clone, configure, and run locall
 ## Project Structure
 
 ```text
-your-first-clean-repository/
+RepositoryProject/
 │
 ├── .env.example
 ├── .gitignore
@@ -20,7 +20,7 @@ your-first-clean-repository/
 
 ## Requirements
 
-- Python 3.8 or higher
+- Python (tested with 3.14)
 - Git
 - pip
 
@@ -29,8 +29,8 @@ your-first-clean-repository/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/Axee26/RepositoryProject.git
+cd RepositoryProject
 ```
 
 ### 2. Create a virtual environment
@@ -39,6 +39,8 @@ cd YOUR_REPOSITORY
 python -m venv .venv
 ```
 
+On Windows, if `python` is not recognized, use `py -m venv .venv` instead.
+
 ### 3. Activate the virtual environment
 
 **Windows:**
@@ -46,10 +48,18 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
+If PowerShell blocks the script, run this once in the same window, then activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
 **macOS / Linux:**
 ```bash
 source .venv/bin/activate
 ```
+
+When the environment is active, `(.venv)` appears at the start of your terminal line.
 
 ### 4. Install dependencies
 
@@ -73,12 +83,12 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-Open the `.env` file and configure the variables:
+Open the `.env` file and replace the placeholder values:
 
 | Variable | Description |
 |---|---|
 | `APP_NAME` | The name of the application. |
-| `API_KEY` | A secret key used for configuration. |
+| `API_KEY` | A secret key used for configuration. Use a placeholder value for this demo. |
 
 **Important:** Never commit your `.env` file or share your actual API keys. The `.env` file is excluded from Git through `.gitignore`.
 
@@ -94,16 +104,24 @@ The program will:
 - Load the configuration from the `.env` file.
 - Display the application name.
 - Check whether the API key is available without displaying its actual value.
-- Display a clear error message if a required environment variable is missing.
+- Stop with a clear error message if a required variable is missing or empty.
 
 ### Expected Output
+
+With a complete `.env` file:
 
 ```text
 Application: My Python App
 API_KEY loaded: True
 ```
 
-*The output may vary depending on your `.env` configuration.*
+*The application name depends on the value you set in `.env`.*
+
+If a variable is missing or empty (for example `API_KEY`), the program exits with code 1 and prints:
+
+```text
+Error: missing or empty environment variable(s): API_KEY. Copy .env.example to .env and fill in the values.
+```
 
 ## Project Hygiene
 
@@ -119,4 +137,3 @@ This repository follows basic Python project best practices:
 ## Author
 
 Created as part of the **Data Science: Environment & Database** course.
-
